@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wizard OS — Ghid &amp; Checklist de Instalare</title>
+  <meta name="description" content="Ghid interactiv pas cu pas pentru instalarea Wizard OS pe Windows, macOS sau Linux — pe înțelesul tuturor, cu checkpoint-uri, progres salvat și rezolvări pentru erori frecvente." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #f3efe9;
+      --bg-code: #181412;
+      --text: #1c1816;
+      --text-muted: #5c534c;
+      --text-soft: #857a71;
+      --border: #e6dfd6;
+      --border-strong: #d4c9bc;
+      --accent: #d95326;
+      --accent-hover: #be431a;
+      --accent-soft: #fff0ea;
+      --accent-border: #f7c5b2;
+      --success: #15803d;
+      --success-soft: #ecfdf3;
+      --success-border: #bbf7d0;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --info: #1d4ed8;
+      --info-soft: #eff6ff;
+      --info-border: #bfdbfe;
+      --shadow-sm: 0 1px 2px rgba(28, 24, 22, 0.05);
+      --shadow-md: 0 6px 20px rgba(28, 24, 22, 0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e0b0a;
+      --bg-elevated: #171311;
+      --bg-subtle: #211b18;
+      --bg-code: #090706;
+      --text: #f5efe9;
+      --text-muted: #b8aba0;
+      --text-soft: #877a70;
+      --border: #2c2420;
+      --border-strong: #3e332d;
+      --accent: #f06a38;
+      --accent-hover: #ff7e4d;
+      --accent-soft: rgba(240, 106, 56, 0.13);
+      --accent-border: rgba(240, 106, 56, 0.35);
+      --success: #4ade80;
+      --success-soft: rgba(34, 197, 94, 0.12);
+      --success-border: rgba(74, 222, 128, 0.3);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --warn-border: rgba(251, 191, 36, 0.32);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --danger-border: rgba(248, 113, 113, 0.32);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.12);
+      --info-border: rgba(96, 165, 250, 0.32);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    /* Sticky top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .progress-compact {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 340px;
+      min-width: 180px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #f59e0b);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill.complete {
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+    }
+
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 32px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), #f59e0b 65%, transparent);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-lead {
+      margin: 0 0 22px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 68ch;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Quick nav */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .quick-nav a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .quick-nav a:hover {
+      text-decoration: none;
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero { padding: 24px 20px; }
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      margin: 14px 0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .callout-icon {
+      font-size: 1.1rem;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .callout strong { color: var(--text); }
+
+    .callout.warn {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+    }
+    .callout.danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+    .callout.info {
+      background: var(--info-soft);
+      border-color: var(--info-border);
+    }
+    .callout.success {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+
+    /* Myths / What it is NOT */
+    .not-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .not-list { grid-template-columns: 1fr; }
+    }
+
+    .not-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .not-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 3px;
+      font-size: 0.93rem;
+    }
+
+    /* Configurator / Choices */
+    .configurator {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .choice-group {
+      margin-bottom: 20px;
+    }
+    .choice-group:last-child { margin-bottom: 0; }
+
+    .choice-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .choice-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .choice-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      font-family: inherit;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .choice-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+    }
+
+    .choice-btn-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 3px;
+    }
+
+    .choice-rec {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .choice-btn-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Checklist Stages & Steps */
+    .stage-block {
+      margin-bottom: 28px;
+    }
+
+    .stage-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stage-heading h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stage-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .stage-count {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-card {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+      overflow: hidden;
+    }
+
+    .step-card.done {
+      border-color: var(--success-border);
+      background: color-mix(in srgb, var(--success-soft) 45%, var(--bg-elevated));
+    }
+
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .step-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      color: transparent;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .step-check:hover {
+      border-color: var(--accent);
+    }
+
+    .step-card.done .step-check {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .step-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-title {
+      font-size: 1.01rem;
+      font-weight: 700;
+      margin: 0 0 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-card.done .step-title-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .step-badge-opt {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--info-soft);
+      color: var(--info);
+      border: 1px solid var(--info-border);
+    }
+
+    .step-badge-must {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+    }
+
+    .step-summary {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .step-chevron {
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      padding: 4px;
+      transition: transform 0.2s ease;
+    }
+
+    .step-card.collapsed .step-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .step-body {
+      padding: 0 20px 20px 60px;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .step-card.collapsed .step-body {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .step-body { padding: 0 16px 18px 16px; }
+    }
+
+    .step-body ul, .step-body ol {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+    }
+    .step-body li {
+      margin-bottom: 6px;
+    }
+
+    /* Code blocks */
+    .code-box {
+      position: relative;
+      background: var(--bg-code);
+      color: #f5efe9;
+      border-radius: 11px;
+      padding: 13px 86px 13px 15px;
+      margin: 10px 0 12px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .code-box code {
+      font-family: inherit;
+      white-space: pre;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f5efe9;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .copy-btn.copied {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #fff;
+    }
+
+    code.inline {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: var(--bg-subtle);
+      color: var(--text);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Completion Banner */
+    .completion-banner {
+      display: none;
+      background: var(--success-soft);
+      border: 2px solid var(--success-border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-top: 20px;
+      text-align: center;
+    }
+    .completion-banner.visible { display: block; }
+    .completion-banner h3 {
+      margin: 0 0 6px;
+      color: var(--success);
+      font-size: 1.25rem;
+    }
+    .completion-banner p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* FAQ & Troubleshooting */
+    .faq-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .faq-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 15px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after {
+      content: "−";
+      color: var(--accent);
+    }
+
+    .faq-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .faq-summary-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .faq-answer {
+      padding: 0 18px 16px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .faq-empty {
+      display: none;
+      text-align: center;
+      padding: 28px;
+      color: var(--text-soft);
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+    }
+
+    /* Support CTA */
+    .support-card {
+      background: linear-gradient(135deg, var(--bg-elevated), var(--accent-soft));
+      border: 1.5px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .support-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .support-card p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 11px;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Dynamic visibility helpers */
+    .hidden-step { display: none !important; }
+    .os-only, .mode-only, .tg-only { display: none; }
+    body[data-os="windows"] .os-windows { display: block; }
+    body[data-os="mac"] .os-mac { display: block; }
+    body[data-os="linux"] .os-linux { display: block; }
+    body[data-mode="ai"] .mode-ai { display: block; }
+    body[data-mode="manual"] .mode-manual { display: block; }
+    body[data-tg="yes"] .tg-yes { display: block; }
+    body[data-tg="no"] .tg-no { display: block; }
+    body[data-tg="yes"] span.tg-yes { display: inline; }
+    body[data-tg="no"] span.tg-no { display: inline; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--bg-code);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body data-os="windows" data-mode="ai" data-tg="yes">
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Wizard OS</span>
+        <span class="brand-badge">Checklist Instalare</span>
+      </div>
+
+      <div class="progress-compact" aria-label="Progres instalare">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">0 / 0 (0%)</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="Schimbă tema">
+          <span id="themeIcon">🌙</span> <span id="themeText">Dark</span>
+        </button>
+        <button class="icon-btn" id="resetBtn" type="button" title="Resetează bifările">
+          ↺ Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">Ghid pentru cursanți · Fără jargon tehnic</div>
+      <h1>Instalează Wizard OS pas cu pas, fără bătăi de cap</h1>
+      <p class="hero-lead">
+        Alege mai jos calculatorul tău și preferințele tale, apoi bifează fiecare pas pe măsură ce îl termini.
+        Progresul tău se salvează automat în browser — poți reveni oricând exact de unde ai rămas.
+      </p>
+      <div class="hero-meta">
+        <span class="meta-pill">⏱️ ~15–25 minute prima dată</span>
+        <span class="meta-pill">🔒 Datele rămân pe calculatorul tău</span>
+        <span class="meta-pill">🔄 Toți pașii sunt reluabili</span>
+      </div>
+    </section>
+
+    <!-- Quick Navigation -->
+    <nav class="quick-nav" aria-label="Navigare rapidă">
+      <a href="#ce-este">1. Ce este Wizard OS</a>
+      <a href="#prerechizite">2. De ce ai nevoie</a>
+      <a href="#configurare">3. Alege varianta ta</a>
+      <a href="#pasi">4. Pașii de instalare</a>
+      <a href="#erori-faq">5. Erori frecvente &amp; FAQ</a>
+      <a href="#suport">6. Ai rămas blocat?</a>
+    </nav>
+
+    <!-- SECTION 1: Ce este Wizard OS -->
+    <section class="section" id="ce-este">
+      <div class="section-header">
+        <div class="section-kicker">Pe scurt, pe românește</div>
+        <h2 class="section-title">Ce este Wizard OS și la ce te ajută?</h2>
+        <p class="section-subtitle">
+          Gândește-te la Wizard OS ca la <strong>propria ta echipă digitală de agenți AI</strong>, instalată direct pe calculatorul sau serverul tău — organizată pe roluri și controlată dintr-un panou web simplu.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>System Admin</h3>
+          <p>Administratorul sistemului. Cu el vorbești (în browser sau de pe telefon, prin Telegram) ca să configurezi totul și să creezi agenți noi, croiți pe business-ul tău.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <h3>Orchestrator</h3>
+          <p>Coordonatorul echipei. Îi dai un obiectiv, el îl împarte în task-uri clare pe un board Kanban și le trimite agenților potriviți — fără haos.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🗓️</div>
+          <h3>Asistent personal &amp; business</h3>
+          <p>Sinteze, brief-uri zilnice, calendar și draft-uri de email (doar propune, <strong>nu trimite niciodată singur</strong> fără aprobarea ta).</p>
+        </div>
+      </div>
+
+      <div class="not-list" aria-label="Ce NU este Wizard OS">
+        <div class="not-item">
+          <strong>❌ Nu este un model AI nou</strong>
+          Agenții gândesc folosind abonamentul sau cheia ta AI (de ex. ChatGPT/Codex). Costul abonamentului rămâne al tău.
+        </div>
+        <div class="not-item">
+          <strong>❌ Nu este un serviciu cloud care îți ia datele</strong>
+          Rulează local, pe calculatorul tău (sau pe VPS-ul tău). Fișierele și memoria rămân la tine.
+        </div>
+        <div class="not-item">
+          <strong>❌ Nu face acțiuni ireversibile de capul lui</strong>
+          Publicările, trimiterile de mesaje/emailuri sau cheltuielile trec întotdeauna printr-o aprobare umană.
+        </div>
+        <div class="not-item">
+          <strong>❌ Nu se „închide” când închizi chat-ul de instalare</strong>
+          Rulează ca o infrastructură separată în Docker — rămâne activ în fundal cât timp Docker este pornit.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Prerechizite -->
+    <section class="section" id="prerechizite">
+      <div class="section-header">
+        <div class="section-kicker">Înainte să începi</div>
+        <h2 class="section-title">Ce trebuie să ai pregătit pe calculator</h2>
+        <p class="section-subtitle">Verifică lista asta scurtă — te scutește de 90% din erorile posibile.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">💻</div>
+          <h3>1. Calculator compatibil</h3>
+          <p>
+            <strong>Windows 11</strong> (Pro/Enterprise/Education, build 23H2+, min. 8 GB RAM, virtualizare pornită, WSL 2.1.5+) <em>sau</em>
+            <strong>macOS</strong> (versiunea curentă sau una din ultimele 2, min. 4–8 GB RAM) <em>sau</em>
+            un <strong>server Linux (VPS)</strong>.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🐳</div>
+          <h3>2. Docker (singura cerință tehnică)</h3>
+          <p>
+            „Motorul” în care rulează izolat Wizard OS: <strong>Docker Desktop</strong> pe Windows, <strong>OrbStack</strong> (recomandat) sau Docker Desktop pe Mac, <strong>Docker Engine</strong> pe Linux.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🧠</div>
+          <h3>3. Un abonament AI (creierul agenților)</h3>
+          <p>
+            Wizard OS nu include modelul AI. Recomandarea cursului: <strong>Codex (abonament ChatGPT Plus/Pro/Team)</strong> — construit pentru rulare neasistată. Funcționează și cu alte modele/chei API suportate.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <h3>4. Arhiva cursului + (opțional) Agent &amp; Telegram</h3>
+          <p>
+            Arhiva oficială <code class="inline">Wizard-OS-vX.Y.Z.zip</code> descărcată din pagina cursului.
+            Recomandat: <strong>Claude Code</strong> (sau Codex / Antigravity) pentru instalare ghidată + cont de <strong>Telegram</strong> pentru control de pe telefon.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Configurator personalizat -->
+    <section class="section" id="configurare">
+      <div class="section-header">
+        <div class="section-kicker">Personalizează ghidul</div>
+        <h2 class="section-title">Alege varianta potrivită pentru tine</h2>
+        <p class="section-subtitle">Pașii și comenzile de mai jos se adaptează automat în funcție de ce selectezi aici.</p>
+      </div>
+
+      <div class="configurator">
+        <!-- Choice 1: OS -->
+        <div class="choice-group">
+          <div class="choice-label"><span class="choice-num">1</span> Pe ce sistem de operare instalezi?</div>
+          <div class="choice-options" role="radiogroup" aria-label="Sistem de operare">
+            <button type="button" class="choice-btn active" data-choice="os" data-value="windows">
+              <div class="choice-btn-title">🪟 Windows 11</div>
+              <div class="choice-btn-desc">Instalare nativă în Windows cu Docker Desktop și PowerShell.</div>
+            </button>
+            <button type="button" class="choice-btn" data-choice="os" data-value="mac">
+              <div class="choice-btn-title">🍎 macOS (Mac)</div>
+              <div class="choice-btn-desc">Cu OrbStack (recomandat, foarte ușor) sau Docker Desktop.</div>
+            </button>
+            <button type="button" class="choice-btn" data-choice="os" data-value="linux">
+              <div class="choice-btn-title">🐧 Linux / VPS</div>
+              <div class="choice-btn-desc">Pentru server activ 24/7 (Ubuntu/Debian cu Docker Engine).</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Choice 2: Install method -->
+        <div class="choice-group">
+          <div class="choice-label"><span class="choice-num">2</span> Cum vrei să rulezi instalarea?</div>
+          <div class="choice-options" role="radiogroup" aria-label="Metodă de instalare">
+            <button type="button" class="choice-btn active" data-choice="mode" data-value="ai">
+              <div class="choice-btn-title">
+                <span>🤖 Ghidat cu agent AI</span>
+                <span class="choice-rec">Recomandat</span>
+              </div>
+              <div class="choice-btn-desc">Folosești Claude Code (sau Codex / Antigravity) cu comanda <code class="inline">/wizard-os-install</code> — el face partea tehnică și auditează scriptul.</div>
+            </button>
+            <button type="button" class="choice-btn" data-choice="mode" data-value="manual">
+              <div class="choice-btn-title">⌨️ Direct din terminal</div>
+              <div class="choice-btn-desc">Copiezi 2–3 comenzi simple direct în PowerShell / Terminal, fără să ai nevoie de un agent instalat înainte.</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Choice 3: Telegram -->
+        <div class="choice-group">
+          <div class="choice-label"><span class="choice-num">3</span> Vrei să vorbești cu Wizard OS de pe telefon (Telegram)?</div>
+          <div class="choice-options" role="radiogroup" aria-label="Configurare Telegram">
+            <button type="button" class="choice-btn active" data-choice="tg" data-value="yes">
+              <div class="choice-btn-title">
+                <span>📱 Da, configurez bot Telegram</span>
+                <span class="choice-rec">Recomandat</span>
+              </div>
+              <div class="choice-btn-desc">Durează 2 minute și îți permite să vorbești cu System Admin de oriunde, fără să deschizi laptopul.</div>
+            </button>
+            <button type="button" class="choice-btn" data-choice="tg" data-value="no">
+              <div class="choice-btn-title">💻 Nu acum (doar browser)</div>
+              <div class="choice-btn-desc">Sari peste Telegram acum — îl poți adăuga oricând mai târziu cu <code class="inline">wizard install</code>.</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Checklist Pas cu Pas -->
+    <section class="section" id="pasi">
+      <div class="section-header">
+        <div class="section-kicker">Checkpoint-uri interactive</div>
+        <h2 class="section-title">Pașii de instalare, în ordine</h2>
+        <p class="section-subtitle">Fă pașii exact în ordinea de mai jos și bifează căsuța din stânga după fiecare pas reușit.</p>
+      </div>
+
+      <!-- STAGE 1 -->
+      <div class="stage-block" data-stage="1">
+        <div class="stage-heading">
+          <h3><span class="stage-tag">Etapa 1</span> Pregătirea calculatorului &amp; a arhivei</h3>
+          <span class="stage-count" data-stage-count="1">0 / 3</span>
+        </div>
+
+        <!-- Step 1.1 -->
+        <article class="step-card" data-step="prep-docker">
+          <div class="step-header">
+            <button type="button" class="step-check" aria-label="Marchează pasul ca finalizat">✓</button>
+            <div class="step-title-wrap">
+              <h4 class="step-title">
+                <span class="step-title-text"><span class="step-num"></span>Instalează și pornește Docker</span>
+                <span class="step-badge-must">Obligatoriu</span>
+              </h4>
+              <p class="step-summary">Asigură-te că motorul Docker rulează înainte să pornești instalarea Wizard OS.</p>
+            </div>
+            <span class="step-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="step-body">
+            <div class="os-only os-windows">
+              <ol>
+                <li>Instalează <strong>Docker Desktop</strong> de pe <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">docker.com</a> (dacă nu îl ai deja).</li>
+                <li>Deschide <strong>Docker Desktop</strong> din meniul Start și așteaptă până vezi jos-stânga mesajul verde <strong>„Engine running”</strong> (prima pornire poate dura 1–2 minute).</li>
+                <li><strong>Foarte important pe Windows:</strong> intră în <em>Settings → General</em> și bifează <strong>„Start Docker Desktop when you sign in to your computer”</strong>.</li>
+              </ol>
+              <div class="callout warn">
+                <span class="callout-icon">⚠️</span>
+                <div><strong>De ce e obligatorie bifarea pornirii automate?</strong> Fără ea, după primul restart de calculator Wizard OS va părea „mort” și nu va mai răspunde, până nu deschizi manual Docker Desktop.</div>
+              </div>
+            </div>
+
+            <div class="os-only os-mac">
+              <ol>
+                <li>Recomandat pe Mac: instalează <a href="https://orbstack.dev/" target="_blank" rel="noopener"><strong>OrbStack</strong></a> (mai rapid și consumă mult mai puțină baterie) <em>sau</em> <strong>Docker Desktop for Mac</strong>.</li>
+                <li>Deschide aplicația și asigură-te că iconița din bara de sus arată că motorul Docker este pornit.</li>
+                <li>Activează pornirea automată la login din setările aplicației.</li>
+              </ol>
+            </div>
+
+            <div class="os-only os-linux">
+              <ol>
+                <li>Pe VPS Linux ai nevoie de <strong>Docker Engine</strong> + pluginul <code class="inline">docker compose</code>.</li>
+                <li>Dacă nu e instalat încă, installerul <code class="inline">install.sh</code> se oferă să îl instaleze automat, cu acordul tău.</li>
+                <li>Verifică rapid dacă rulează:</li>
+              </ol>
+              <div class="code-box"><code>docker --version &amp;&amp; docker info &gt;/dev/null 2&gt;&amp;1 &amp;&amp; echo "Docker ruleaza OK"</code><button type="button" class="copy-btn">Copiază</button></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 1.2 -->
+        <article class="step-card" data-step="prep-archive">
+          <div class="step-header">
+            <button type="button" class="step-check" aria-label="Marchează pasul ca finalizat">✓</button>
+            <div class="step-title-wrap">
+              <h4 class="step-title">
+                <span class="step-title-text"><span class="step-num"></span>Descarcă și dezarhivează pachetul Wizard OS într-un folder local</span>
+              </h4>
+              <p class="step-summary">Folosește întotdeauna ultima versiune a arhivei din pagina lecției.</p>
+            </div>
+            <span class="step-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="step-body">
+            <ol>
+              <li>Descarcă arhiva <strong>curentă</strong> <code class="inline">Wizard-OS-vX.Y.Z.zip</code> din lecția de instalare din platforma cursului.</li>
+              <li>Dezarhiveaz-o într-un folder <strong>local</strong> simplu (fără spații inutile):
+                <div class="os-only os-windows">De exemplu: <code class="inline">C:\Projects\Wizard-OS-v0.2.3</code> sau <code class="inline">C:\Wizard-OS</code>.</div>
+                <div class="os-only os-mac">De exemplu: <code class="inline">~/Projects/Wizard-OS-v0.2.3</code>.</div>
+                <div class="os-only os-linux">De exemplu: <code class="inline">~/Wizard-OS-v0.2.3</code>.</div>
+              </li>
+              <li>Verifică în interiorul folderului că există folderul <code class="inline">installer</code>.</li>
+            </ol>
+            <div class="callout danger">
+              <span class="callout-icon">🚫</span>
+              <div><strong>NU dezarhiva în OneDrive, iCloud Drive, Dropbox sau Google Drive!</strong> Sincronizarea automată blochează fișierele și poate strica instalarea.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 1.3 (Windows WSL warning) -->
+        <article class="step-card os-only os-windows" data-step="prep-wsl-rule" data-conditional="os-windows">
+          <div class="step-header">
+            <button type="button" class="step-check" aria-label="Marchează pasul ca finalizat">✓</button>
+            <div class="step-title-wrap">
+              <h4 class="step-title">
+                <span class="step-title-text"><span class="step-num"></span>Confirmă că instalezi direct în Windows (NU în WSL)</span>
+                <span class="step-badge-must">Capcană frecventă</span>
+              </h4>
+              <p class="step-summary">Alege un singur loc și rămâi acolo — pe Windows calea oficială este Windows nativ.</p>
+            </div>
+            <span class="step-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="step-body">
+            <p>Dacă ai folosit anterior Ubuntu/WSL în terminal, <strong>nu instala Wizard OS în interiorul WSL</strong>. Deschide Claude Code sau PowerShell direct în <strong>Windows</strong> (în folderul dezarhivat, de ex. <code class="inline">C:\Projects\Wizard-OS-v0.2.3</code>).</p>
+            <div class="callout info">
+              <span class="callout-icon">💡</span>
+              <div><strong>De ce?</strong> În WSL, installerul crede că e pe un server Linux și pornește rețeaua într-un mod diferit de Docker Desktop. Cine instalează și în WSL, și în Windows ajunge cu două sisteme separate care nu se văd între ele.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- STAGE 2: Telegram (conditional) -->
+      <div class="stage-block tg-only tg-yes" data-stage="2" data-conditional-stage="tg-yes">
+        <div class="stage-heading">
+          <h3><span class="stage-tag">Etapa 2</span> Pregătirea botului de Telegram (2 minute)</h3>
+          <span class="stage-count" data-stage-count="2">0 / 2</span>
+        </div>
+
+        <!-- Step 2.1 -->
+        <article class="step-card" data-step="tg-botfather" data-conditional="tg-yes">
+          <div class="step-header">
+            <button type="button" class="step-check" aria-label="Marchează pasul ca finalizat">✓</button>
+            <div class="step-title-wrap">
+              <h4 class="step-title">
+                <span class="step-title-text">Creează botul cu @BotFather și salvează tokenul</span>
+                <span class="step-badge-opt">Telegram</span>
+              </h4>
+              <p class="step-summary">Acesta va fi „numărul de telefon” prin care vorbești cu System Admin-ul tău.</p>
+            </div>
+            <span class="step-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="step-body">
+            <ol>
+              <li>Deschide Telegram și caută contul oficial <strong>@BotFather</strong> (are bifă albastră).</li>
+              <li>Trimite comanda <code class="inline">/newbot</code>.</li>
+              <li>Alege un nume afișat (de ex. <em>WizardOS Admin</em>) și un <strong>username</strong> care <strong>se termină obligatoriu în <code class="inline">bot</code></strong> (de ex. <code class="inline">wizard_os_numele_tau_bot</code>).</li>
+              <li>@BotFather îți va da un <strong>token lung</strong> (arată cam așa: <code class="inline">1234567890:AAE...</code>). Copiază-l și păstrează-l doar pentru tine.</li>
+            </ol>
+            <div class="callout warn">
+              <span class="callout-icon">🔑</span>
+              <div><strong>Regulă de aur: 1 token = 1 singur profil.</strong> Nu folosi același token de bot pe două profile sau pe alt sistem (ex. n8n), altfel intră în conflict și nu mai răspunde niciunul. Nu posta niciodată tokenul pe grupuri publice!</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 2.2 -->
+        <article class="step-card" data-step="tg-userid" data-conditional="tg-yes">
+          <div class="step-header">
+            <button type="button" class="step-check" aria-label="Marchează pasul ca finalizat">✓</button>
+            <div class="step-title-wrap">
+              <h4 class="step-title">
+                <span class="step-title-text">Află ID-ul tău numeric de Telegram (@userinfobot)</span>
+                <span class="step-badge-opt">Telegram</span>
+              </h4>
+              <p class="step-summary">Spune sistemului că doar tu ai voie să vorbești cu botul tău.</p>
+            </div>
+            <span class="step-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="step-body">
+            <ol>
+              <li>În Telegram, caută <strong>@userinfobot</strong> și trimite-i orice mesaj (sau apasă <strong>Start</strong>).</li>
+              <li>Îți va răspunde cu un număr format doar din cifre (de ex. <code class="inline">1234567890</code>). Acela este <strong>User ID-ul tău</strong>.</li>
+            </ol>
+            <p><strong>De ce e nevoie de amândouă?</strong> Tokenul spune <em>care bot</em>, iar ID-ul tău spune <em>cine are voie să-i vorbească</em>. Fără ID, botul refuză pe toată lumea din motive de siguranță.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- STAGE 3: Instalare & Audit -->
+      <div class="stage-block" data-stage="3">
+        <div class="stage-heading">
+          <h3><span class="stage-tag">Etapa 3</span> Instalarea Wizard OS</h3>
+          <span class="stage-count" data-stage-count="3">0 / 2</span>
+        </div>
+
+        <!-- Step 3.1: Audit -->
+        <article class="step-card" data-step="install-audit">
+          <div class="step-header">
+            <button type="button" class="step-check" aria-label="Marchează pasul ca finalizat">✓</button>
+            <div class="step-title-wrap">
+              <h4 class="step-title">
+                <span class="step-title-text">Verifică ce face installerul înainte să-l rulezi (Audit)</span>
+                <span class="step-badge-must">Regulă de curs</span>
+              </h4>
+              <p class="step-summary">Nu rula niciodată un script pe calculatorul tău fără să știi ce modifică.</p>
+            </div>
+            <span class="step-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="step-body">
+            <div class="mode-only mode-ai">
+              <ol>
+                <li>Deschide <strong>Claude Code</strong> (sau Codex / Antigravity) în folderul dezarhivat <code class="inline">Wizard-OS-vX.Y.Z</code>.</li>
+                <li>Scrie comanda de instalare ghidată și apasă Enter:</li>
+              </ol>
+              <div class="code-box"><code>/wizard-os-install</code><button type="button" class="copy-btn">Copiază</button></div>
+              <ol start="3">
+                <li>Agentul va detecta sistemul de operare, îți va arăta ce script urmează să ruleze și îți va propune <strong>auditul</strong>.</li>
+                <li><strong>Acceptă auditul</strong> și cere-i să salveze raportul în <code class="inline">audit-wizard-os.md</code> (e cerut și la tema Lecției 2). Citește pe scurt unde scrie fișierele, ce imagine Docker descarcă și ce credențiale cere.</li>
+              </ol>
+            </div>
+
+            <div class="mode-only mode-manual">
+              <p>Înainte să rulezi scriptul, deschide-l rapid cu Notepad / TextEdit / VS Code (sau cere unui AI să-l rezume) și verifică ce atinge:</p>
+              <ul>
+                <li>Scrie doar în folderul arhivei (<code class="inline">engine/.env</code>) și în folderul tău de date (<code class="inline">~/.wizard-os</code>), plus login Docker pentru descărcarea imaginii.</li>
+                <li>Imaginea motorului este ancorată pe versiune <strong>și</strong> amprentă criptografică (vezi <code class="inline">engine/ENGINE_LOCK</code>).</li>
+                <li>Nu trimite datele tale în exterior.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 3.2: Run installer -->
+        <article class="step-card" data-step="install-run">
+          <div class="step-header">
+            <button type="button" class="step-check" aria-label="Marchează pasul ca finalizat">✓</button>
+            <div class="step-title-wrap">
+              <h4 class="step-title">
+                <span class="step-title-text">Rulează instalarea și așteaptă descărcarea motorului</span>
+              </h4>
+              <p class="step-summary">Prima descărcare are câțiva GB și durează câteva minute — se face o singură dată.</p>
+            </div>
+            <span class="step-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="step-body">
+            <div class="mode-only mode-ai">
+              <p>Confirmă agentului să continue instalarea.</p>
+              <p class="tg-only tg-yes">Când te întreabă de Telegram, dă-i tokenul de la @BotFather și ID-ul tău numeric de la @userinfobot.</p>
+              <p class="tg-only tg-no">Când te întreabă de Telegram, spune-i că sari peste pasul acesta acum.</p>
+              <div class="callout info">
+                <span class="callout-icon">🔐</span>
+                <div>Dacă agentul tău rulează într-un <strong>sandbox</strong> (ex. Codex sau Antigravity), îți va cere permisiunea să ruleze installerul în afara sandbox-ului — aprobă-i, altfel nu poate comunica cu Docker și internetul.</div>
+              </div>
+            </div>
+
+            <div class="mode-only mode-manual">
+              <div class="os-only os-windows">
+                <p>Deschide <strong>Windows PowerShell</strong> în folderul dezarhivat (Click dreapta în folder → <em>Open in Terminal</em>) și rulează:</p>
+                <div class="tg-only tg-no">
+                  <div class="code-box"><code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\installer\install.ps1</code><button type="button" class="copy-btn">Copiază</button></div>
+                </div>
+                <div class="tg-only tg-yes">
+                  <p>Înlocuiește <code class="inline">TOKENUL_TAU</code> și <code class="inline">ID_UL_TAU</code> cu valorile de la Etapa 2:</p>
+                  <div class="code-box"><code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+$env:WIZARD_TELEGRAM_TOKEN='TOKENUL_TAU'
+$env:WIZARD_TELEGRAM_USER_ID='ID_UL_TAU'
+.\installer\install.ps1</code><button type="button" class="copy-btn">Copiază</button></div>
+                </div>
+              </div>
+
+              <div class="os-only os-mac">
+                <p>Deschide <strong>Terminal</strong> în folderul dezarhivat și rulează:</p>
+                <div class="tg-only tg-no">
+                  <div class="code-box"><code>./installer/install.sh</code><button type="button" class="copy-btn">Copiază</button></div>
+                </div>
+                <div class="tg-only tg-yes">
+                  <div class="code-box"><code>WIZARD_TELEGRAM_TOKEN='TOKENUL_TAU' WIZARD_TELEGRAM_USER_ID='ID_UL_TAU' ./installer/install.sh</code><button type="button" class="copy-btn">Copiază</button></div>
+                </div>
+              </div>
+
+              <div class="os-only os-linux">
+                <p>În terminalul serverului, în folderul dezarhivat, rulează:</p>
+                <div class="tg-only tg-no">
+                  <div class="code-box"><code>./installer/install.sh</code><button type="button" class="copy-btn">Copiază</button></div>
+                </div>
+                <div class="tg-only tg-yes">
+                  <div class="code-box"><code>WIZARD_TELEGRAM_TOKEN='TOKENUL_TAU' WIZARD_TELEGRAM_USER_ID='ID_UL_TAU' ./installer/install.sh</code><button type="button" class="copy-btn">Copiază</button></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout info">
+              <span class="callout-icon">⏳</span>
+              <div><strong>Nu te speria dacă pare că stă pe loc câteva minute:</strong> descarcă imaginea Docker a motorului (câțiva GB), doar la prima instalare. Dacă se închide terminalul sau pică curentul, nu s-a stricat nimic — reiei comanda și continuă curat.</div>
+            </div>
+            <p>La final ar trebui să vezi: <strong>Gateway: pornit ✓</strong>, <strong>Dashboard: pornit ✓</strong> <span class="tg-only tg-yes">și <strong>Telegram: conectat ✓</strong></span>, plus adresa, userul și parola dashboard-ului.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- STAGE 4: Conectarea modelului -->
+      <div class="stage-block" data-stage="4">
+        <div class="stage-heading">
+          <h3><span class="stage-tag">Etapa 4</span> Conectarea modelului AI („creierul”)</h3>
+          <span class="stage-count" data-stage-count="4">0 / 1</span>
+        </div>
+
+        <article class="step-card" data-step="connect-model">
+          <div class="step-header">
+            <button type="button" class="step-check" aria-label="Marchează pasul ca finalizat">✓</button>
+            <div class="step-title-wrap">
+              <h4 class="step-title">
+                <span class="step-title-text">Rulează <code class="inline">wizard model</code> și conectează abonamentul tău AI</span>
+                <span class="step-badge-must">Obligatoriu</span>
+              </h4>
+              <p class="step-summary">Fără acest pas sistemul pornește, dar agenții tac și nu răspund la mesaje.</p>
+            </div>
+            <span class="step-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="step-body">
+            <p>Pasul acesta cere browser și interacțiune directă, așa că îl rulezi tu într-un <strong>terminal nou</strong> (în Claude Code îl poți rula cu <code class="inline">! wizard model</code>):</p>
+            <div class="code-box"><code>wizard model</code><button type="button" class="copy-btn">Copiază</button></div>
+            <div class="os-only os-windows">
+              <p><em>Notă: dacă folosești <strong>Git Bash</strong> pe Windows, rulează <code class="inline">wizard.cmd model</code>.</em></p>
+            </div>
+            <ul>
+              <li>Alege providerul tău — dacă ai deja <strong>Codex (OpenAI / ChatGPT)</strong>, acesta este recomandat în curs.</li>
+              <li>Urmează autorizarea în browser (codul afișat pe ecran). La final, Wizard OS propagă automat modelul către toate profilele și repornește motorul.</li>
+            </ul>
+            <div class="callout warn">
+              <span class="callout-icon">💡</span>
+              <div><strong>Bine de știut (nu e bug!):</strong> Wizard OS își face propria autorizare, separată de cea din terminalul tău — același abonament, două autentificări. Dacă ai <strong>ChatGPT Business/Team</strong>, adminul workspace-ului trebuie să activeze opțiunea <em>„Enable device code authentication for Codex CLI”</em>.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- STAGE 5: Verificare cu dovezi -->
+      <div class="stage-block" data-stage="5">
+        <div class="stage-heading">
+          <h3><span class="stage-tag">Etapa 5</span> Verificarea cu dovezi</h3>
+          <span class="stage-count" data-stage-count="5">0 / 3</span>
+        </div>
+
+        <!-- Step 5.1 -->
+        <article class="step-card" data-step="verify-containers">
+          <div class="step-header">
+            <button type="button" class="step-check" aria-label="Marchează pasul ca finalizat">✓</button>
+            <div class="step-title-wrap">
+              <h4 class="step-title">
+                <span class="step-title-text">Verifică cele 2 containere și starea sistemului</span>
+              </h4>
+              <p class="step-summary">Confirmă că ambele servicii rulează și profilul orchestrator e instalat.</p>
+            </div>
+            <span class="step-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="step-body">
+            <p>Rulează în terminal aceste două comenzi (fă și o captură de ecran pentru tema din curs):</p>
+            <div class="code-box"><code>docker ps --format "{{.Names}}"</code><button type="button" class="copy-btn">Copiază</button></div>
+            <p>Trebuie să apară <strong>ambele</strong> nume: <code class="inline">wizard-os</code> și <code class="inline">wizard-os-dashboard</code>.</p>
+            <div class="code-box"><code>wizard status</code><button type="button" class="copy-btn">Copiază</button></div>
+            <p>Trebuie să vezi două servicii cu status <strong>Up</strong>, modelul tău conectat (nu <code class="inline">—</code>) și profilul <code class="inline">wizard-orchestrator</code> instalat.</p>
+          </div>
+        </article>
+
+        <!-- Step 5.2 -->
+        <article class="step-card" data-step="verify-dashboard">
+          <div class="step-header">
+            <button type="button" class="step-check" aria-label="Marchează pasul ca finalizat">✓</button>
+            <div class="step-title-wrap">
+              <h4 class="step-title">
+                <span class="step-title-text">Deschide Dashboard-ul și vorbește cu System Admin</span>
+              </h4>
+              <p class="step-summary">Dovada finală că motorul, modelul și interfața web comunică corect.</p>
+            </div>
+            <span class="step-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="step-body">
+            <ol>
+              <li>Rulează în terminal comanda de mai jos — îți afișează adresa exactă, userul și parola și deschide browserul automat:</li>
+            </ol>
+            <div class="code-box"><code>wizard dashboard</code><button type="button" class="copy-btn">Copiază</button></div>
+            <ol start="2">
+              <li>Loghează-te în browser (de regulă <code class="inline">http://localhost:9119/login</code>, user <code class="inline">wizard</code> + parola afișată de comandă).</li>
+              <li>Pe agentul implicit (<strong>System Admin / default</strong>), trimite mesajul de test:</li>
+            </ol>
+            <div class="code-box"><code>Salut! Cine ești și ce agenți sunt instalați?</code><button type="button" class="copy-btn">Copiază</button></div>
+            <p>Dacă îți răspunde coerent, sistemul tău funcționează!</p>
+          </div>
+        </article>
+
+        <!-- Step 5.3: Telegram verify -->
+        <article class="step-card tg-only tg-yes" data-step="verify-telegram" data-conditional="tg-yes">
+          <div class="step-header">
+            <button type="button" class="step-check" aria-label="Marchează pasul ca finalizat">✓</button>
+            <div class="step-title-wrap">
+              <h4 class="step-title">
+                <span class="step-title-text">Testează botul pe Telegram de pe telefon</span>
+                <span class="step-badge-opt">Telegram</span>
+              </h4>
+              <p class="step-summary">Găsește botul după username-ul exact și trimite primul mesaj.</p>
+            </div>
+            <span class="step-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="step-body">
+            <ol>
+              <li>În bara de căutare din Telegram, caută exact <strong><code class="inline">@username_bot</code></strong> ales la @BotFather (nu numele cu spații!).</li>
+              <li>Apasă butonul <strong>Start</strong> din partea de jos a chat-ului.</li>
+              <li>Trimite un mesaj scurt (ex. <em>„Salut, mă auzi?”</em>) și verifică să primești răspuns.</li>
+              <li><em>Opțional (util):</em> trimite o dată comanda <code class="inline">/sethome</code> ca să primești pe Telegram și notificări / rezultate de la task-urile programate.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+
+      <!-- STAGE 6: Primul pas real (Lectia 3) -->
+      <div class="stage-block" data-stage="6">
+        <div class="stage-heading">
+          <h3><span class="stage-tag">Bonus · Lecția 3</span> Fă cunoștință cu sistemul tău</h3>
+          <span class="stage-count" data-stage-count="6">0 / 1</span>
+        </div>
+
+        <article class="step-card" data-step="first-context">
+          <div class="step-header">
+            <button type="button" class="step-check" aria-label="Marchează pasul ca finalizat">✓</button>
+            <div class="step-title-wrap">
+              <h4 class="step-title">
+                <span class="step-title-text">Explorează interfața și dă-i lui System Admin context despre business-ul tău</span>
+              </h4>
+              <p class="step-summary">Cu cât te cunoaște mai bine, cu atât agenții pe care îi creezi vor fi mai utili.</p>
+            </div>
+            <span class="step-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="step-body">
+            <ul>
+              <li>Aruncă o privire prin meniul din stânga al dashboard-ului: <strong>Chat, Sessions, Files, Models, Cron, Skills, Kanban, Profiles</strong>.</li>
+              <li>Deschide un <strong>New Chat</strong> cu System Admin (profilul <code class="inline">default</code>), spune-i cu ce te ocupi, ce procese vrei să automatizezi (poți atașa și documente cu <em>Attach</em>) și cere-i explicit să țină minte aceste detalii în memorie.</li>
+              <li>Verifică și comanda zilnică <code class="inline">wizard help</code> ca să vezi toate comenzile utile (status, backup, update, logs).</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- Completion Celebration Banner -->
+      <div class="completion-banner" id="completionBanner">
+        <h3>🎉 Felicitări! Ai finalizat toți pașii din checklist!</h3>
+        <p>Wizard OS este instalat, verificat și pregătit de lucru. De acum înainte poți vorbi direct cu System Admin-ul tău ca să îți construiești echipa de agenți.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Erori frecvente & FAQ -->
+    <section class="section" id="erori-faq">
+      <div class="section-header">
+        <div class="section-kicker">Rezolvări rapide</div>
+        <h2 class="section-title">Erori frecvente, situații reale &amp; FAQ</h2>
+        <p class="section-subtitle">Caută mesajul de eroare pe care îl vezi pe ecran sau filtrează pe categorie.</p>
+      </div>
+
+      <div class="faq-controls">
+        <input type="search" class="search-input" id="faqSearch" placeholder="Caută o eroare sau întrebare (ex: denied, Docker, Telegram, 9119, parolă)..." aria-label="Caută în erori și întrebări frecvente" />
+        <div class="filter-pills" role="tablist" aria-label="Filtrează după categorie">
+          <button type="button" class="filter-pill active" data-filter="all">Toate</button>
+          <button type="button" class="filter-pill" data-filter="docker">Docker &amp; Windows</button>
+          <button type="button" class="filter-pill" data-filter="login">Login &amp; Rețea</button>
+          <button type="button" class="filter-pill" data-filter="model">Model AI</button>
+          <button type="button" class="filter-pill" data-filter="telegram">Telegram</button>
+          <button type="button" class="filter-pill" data-filter="faq">FAQ</button>
+        </div>
+      </div>
+
+      <div id="faqList">
+        <details class="faq-item" data-cat="login">
+          <summary>
+            <span class="faq-summary-left"><span class="faq-tag">Login &amp; Rețea</span><code class="inline">ghcr.io a refuzat cheia de acces (denied)</code> sau <code class="inline">denied: denied</code></span>
+          </summary>
+          <div class="faq-answer">
+            <p>Asta înseamnă că serverul de unde se descarcă motorul (<code class="inline">ghcr.io</code>) a refuzat autentificarea. Nu înseamnă neapărat că internetul nu merge — pot fi 3 cauze:</p>
+            <ol>
+              <li><strong>Arhivă veche:</strong> asigură-te că ai descărcat <strong>ultima versiune</strong> de <code class="inline">Wizard-OS-vX.Y.Z.zip</code> din pagina cursului și ai dezarhivat-o într-un folder nou.</li>
+              <li><strong>Credențial vechi salvat în Docker Desktop:</strong> rulează <code class="inline">docker logout ghcr.io</code> în terminal, apoi reia installerul.</li>
+              <li><strong>VPN / proxy activ sau test manual cu spațiu/BOM pe Windows:</strong> dezactivează temporar VPN-ul și rulează installerul oficial (<code class="inline">install.ps1</code>), nu <code class="inline">echo ... | docker login</code> în CMD (CMD adaugă un spațiu invizibil la finalul cheii).</li>
+            </ol>
+            <p>Dacă și cu arhiva curentă și după <code class="inline">docker logout ghcr.io</code> tot primești <code class="inline">denied</code>, scrie pe thread-ul de suport de mai jos.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="docker">
+          <summary>
+            <span class="faq-summary-left"><span class="faq-tag">Docker &amp; Windows</span><code class="inline">cannot be loaded because running scripts is disabled</code> / <code class="inline">not digitally signed</code></span>
+          </summary>
+          <div class="faq-answer">
+            <p>Este protecția standard din Windows PowerShell pentru scripturi locale. Se rezolvă temporar (doar pentru fereastra curentă de terminal) rulând înainte:</p>
+            <div class="code-box"><code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass</code><button type="button" class="copy-btn">Copiază</button></div>
+            <p>Apoi rulează din nou <code class="inline">.\installer\install.ps1</code>.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="docker">
+          <summary>
+            <span class="faq-summary-left"><span class="faq-tag">Docker &amp; Windows</span><code class="inline">Docker Desktop nu rulează</code> sau sistemul nu mai merge după restart</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Deschide <strong>Docker Desktop</strong> (pe Windows) sau <strong>OrbStack</strong> (pe Mac) și așteaptă ~1 minut până apare <strong>„Engine running”</strong>. Apoi intră în <em>Settings → General</em> și bifează pornirea automată la login, ca să nu mai pățești asta la următorul restart.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="docker">
+          <summary>
+            <span class="faq-summary-left"><span class="faq-tag">Docker &amp; Windows</span><code class="inline">wizard: command not found</code> sau eroare în Git Bash</span>
+          </summary>
+          <div class="faq-answer">
+            <ul>
+              <li><strong>Ai rămas în terminalul vechi:</strong> comanda <code class="inline">wizard</code> se adaugă în PATH la instalare, deci deschide un <strong>terminal nou</strong>.</li>
+              <li><strong>Folosești Git Bash pe Windows:</strong> Git Bash nu găsește comanda fără extensie — folosește <code class="inline">wizard.cmd status</code>, <code class="inline">wizard.cmd model</code>, <code class="inline">wizard.cmd dashboard</code>.</li>
+              <li><strong>Mesaj <code class="inline">Platformă neacoperită (MINGW64)</code>:</strong> ai rulat <code class="inline">install.sh</code> din Git Bash în loc de <code class="inline">install.ps1</code>. Pe Windows se folosește doar <code class="inline">installer\install.ps1</code> prin PowerShell.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="docker">
+          <summary>
+            <span class="faq-summary-left"><span class="faq-tag">Docker &amp; Windows</span>În lecție apare <code class="inline">localhost:5199</code>, dar la mine e <code class="inline">localhost:9119/login</code> și cere parolă</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Este normal! În versiunile noi ale Wizard OS (v0.2.3+), dashboard-ul rulează securizat pe <strong><code class="inline">http://localhost:9119/login</code></strong> cu o parolă generată automat doar pentru calculatorul tău. Rulează <code class="inline">wizard dashboard</code> ca să vezi oricând adresa, userul (<code class="inline">wizard</code>) și parola și să îl deschizi direct.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="docker">
+          <summary>
+            <span class="faq-summary-left"><span class="faq-tag">Docker &amp; Windows</span><code class="inline">port is already allocated</code> sau <code class="inline">Motorul nu a pornit în 60s</code></span>
+          </summary>
+          <div class="faq-answer">
+            <ul>
+              <li><strong><code class="inline">port is already allocated</code>:</strong> un alt program de pe calculator folosește deja portul 9119. Închide acel program și reia instalarea.</li>
+              <li><strong><code class="inline">Motorul nu a pornit în 60s</code>:</strong> de obicei pe calculatoare mai lente sau la prima pornire. Verifică cu <code class="inline">docker logs wizard-os</code> și pur și simplu reia installerul — continuă de unde a rămas.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="model">
+          <summary>
+            <span class="faq-summary-left"><span class="faq-tag">Model AI</span>System Admin și botul de Telegram pornesc, dar nu răspund (tac)</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Cel mai frecvent motiv (9 din 10 cazuri): <strong>nu ai conectat încă modelul AI</strong>. Rulează <code class="inline">wizard model</code> într-un terminal nou și parcurge autorizarea în browser. Fără model, Wizard OS e pornit, dar nu are cu ce să gândească.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="model">
+          <summary>
+            <span class="faq-summary-left"><span class="faq-tag">Model AI</span>Eșuează autentificarea Codex pe ChatGPT Business / Team sau apar erori <code class="inline">429</code></span>
+          </summary>
+          <div class="faq-answer">
+            <ul>
+              <li><strong>ChatGPT Business / Team:</strong> administratorul workspace-ului trebuie să activeze setarea <em>„Enable device code authentication for Codex CLI”</em>, altfel login-ul prin cod e respins.</li>
+              <li><strong>Erori <code class="inline">429</code> / agenții „amuțesc” brusc:</strong> nu s-a stricat nimic — ai atins temporar cota abonamentului tău AI. Se resetează singură după fereastra de limitare a providerului.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="telegram">
+          <summary>
+            <span class="faq-summary-left"><span class="faq-tag">Telegram</span>Nu găsesc botul meu în lista de conversații din Telegram</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Botul nou nu apare automat în lista de chat-uri până nu deschizi prima conversație cu el. În bara de căutare din Telegram caută <strong>username-ul exact cu <code class="inline">@</code></strong> (de ex. <code class="inline">@wizard_os_ion_bot</code>, NU numele cu spații), intră pe el și apasă <strong>Start</strong>.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="telegram">
+          <summary>
+            <span class="faq-summary-left"><span class="faq-tag">Telegram</span>De ce primesc răspunsuri separate pe Telegram față de Dashboard?</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Este comportamentul normal: Telegram și Dashboard-ul web sunt <strong>două sesiuni separate</strong> către același System Admin (fiecare îți răspunde în canalul în care i-ai scris). În dashboard, în dreapta la secțiunea <strong>SESSIONS</strong>, poți vedea istoricul ambelor conversații.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="faq">
+          <summary>
+            <span class="faq-summary-left"><span class="faq-tag">FAQ</span>Cum fac update când apare o versiune nouă de Wizard OS?</span>
+          </summary>
+          <div class="faq-answer">
+            <p>Descarci noua arhivă <code class="inline">Wizard-OS-vX.Y.Z.zip</code> din pagina cursului, o dezarhivezi într-un <strong>folder nou</strong> (local) și rulezi din el comanda de update:</p>
+            <div class="code-box"><code># Windows (PowerShell):
+.\installer\install.ps1 update
+
+# macOS / Linux:
+./installer/install.sh update</code><button type="button" class="copy-btn">Copiază</button></div>
+            <p>Datele, memoria, parola dashboard-ului și setările tale sunt păstrate automat.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="faq">
+          <summary>
+            <span class="faq-summary-left"><span class="faq-tag">FAQ</span>Dacă închid terminalul din greșeală în timpul instalării, am stricat ceva?</span>
+          </summary>
+          <div class="faq-answer">
+            <p><strong>Nu!</strong> Toți pașii din installer sunt reluabili (idempotenți). Deschide terminalul din nou și reia comanda de instalare — sistemul sare peste ce e deja făcut și repară ce lipsește.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-empty" id="faqEmpty">
+        Nu am găsit nicio potrivire pentru căutarea ta. Încearcă alt cuvânt sau deschide un thread pe canalul de suport de mai jos!
+      </div>
+    </section>
+
+    <!-- SECTION 6: Suport -->
+    <section class="section" id="suport">
+      <div class="support-card">
+        <h2>🆘 Ai rămas blocat și nu poți trece peste o eroare?</h2>
+        <p>
+          Nu pierde ore singur! Deschide un thread pe canalul de suport al cursului și atașează:
+          <strong>(1)</strong> sistemul tău de operare, <strong>(2)</strong> pasul la care te-ai oprit și <strong>(3)</strong> o captură de ecran cu mesajul exact de eroare (fără să arăți tokenul de Telegram sau parole!).
+        </p>
+        <div class="btn-row">
+          <a class="btn-primary" href="https://t.me/c/3378915467/6413" target="_blank" rel="noopener">
+            💬 Deschide thread pe canalul de suport Telegram
+          </a>
+          <button type="button" class="btn-secondary" id="copySupportTemplate">
+            📋 Copiază șablon de mesaj pentru suport
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Wizard OS — Checklist interactiv pentru cursanți · Progresul se salvează local în browser (fără cont, fără tracking).
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'wizard_os_checklist_v1';
+
+      const defaultState = {
+        os: 'windows',
+        mode: 'ai',
+        tg: 'yes',
+        theme: 'light',
+        checked: {}
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState, checked: {} };
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState,
+            ...parsed,
+            checked: parsed && typeof parsed.checked === 'object' ? parsed.checked : {}
+          };
+        } catch {
+          return { ...defaultState, checked: {} };
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch { /* ignore private-mode quota errors */ }
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      // Theme
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.getElementById('themeIcon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+        document.getElementById('themeText').textContent = state.theme === 'dark' ? 'Light' : 'Dark';
+      }
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+      });
+
+      // Choices (OS / Mode / Telegram)
+      function isStepVisible(card) {
+        const cond = card.getAttribute('data-conditional');
+        if (!cond) return true;
+        if (cond === 'os-windows') return state.os === 'windows';
+        if (cond === 'tg-yes') return state.tg === 'yes';
+        return true;
+      }
+
+      function applyChoices() {
+        document.body.setAttribute('data-os', state.os);
+        document.body.setAttribute('data-mode', state.mode);
+        document.body.setAttribute('data-tg', state.tg);
+
+        document.querySelectorAll('.choice-btn').forEach((btn) => {
+          const group = btn.getAttribute('data-choice');
+          const val = btn.getAttribute('data-value');
+          btn.classList.toggle('active', state[group] === val);
+        });
+
+        // Renumber visible steps cleanly
+        updateProgress();
+      }
+
+      document.querySelectorAll('.choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.getAttribute('data-choice');
+          const val = btn.getAttribute('data-value');
+          state[group] = val;
+          saveState();
+          applyChoices();
+        });
+      });
+
+      // Checklist progress & interactions
+      function updateProgress() {
+        const allCards = Array.from(document.querySelectorAll('.step-card'));
+        let total = 0;
+        let done = 0;
+
+        const stageTotals = {};
+        const stageDone = {};
+
+        allCards.forEach((card) => {
+          const id = card.getAttribute('data-step');
+          const isChecked = !!state.checked[id];
+          card.classList.toggle('done', isChecked);
+
+          const visible = isStepVisible(card);
+          if (!visible) return;
+
+          total += 1;
+          let numEl = card.querySelector('.step-num');
+          if (!numEl) {
+            numEl = document.createElement('span');
+            numEl.className = 'step-num';
+            const titleText = card.querySelector('.step-title-text');
+            if (titleText) titleText.prepend(numEl);
+          }
+          numEl.textContent = `${total}. `;
+          if (isChecked) done += 1;
+
+          const stageEl = card.closest('.stage-block');
+          if (stageEl) {
+            const st = stageEl.getAttribute('data-stage');
+            stageTotals[st] = (stageTotals[st] || 0) + 1;
+            if (isChecked) stageDone[st] = (stageDone[st] || 0) + 1;
+          }
+        });
+
+        document.querySelectorAll('[data-stage-count]').forEach((el) => {
+          const st = el.getAttribute('data-stage-count');
+          const t = stageTotals[st] || 0;
+          const d = stageDone[st] || 0;
+          el.textContent = `${d} / ${t}`;
+        });
+
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const fill = document.getElementById('progressFill');
+        fill.style.width = `${pct}%`;
+        fill.classList.toggle('complete', total > 0 && done === total);
+        document.getElementById('progressLabel').textContent = `${done} / ${total} (${pct}%)`;
+
+        const banner = document.getElementById('completionBanner');
+        banner.classList.toggle('visible', total > 0 && done === total);
+      }
+
+      document.querySelectorAll('.step-card').forEach((card) => {
+        const id = card.getAttribute('data-step');
+        const checkBtn = card.querySelector('.step-check');
+        const header = card.querySelector('.step-header');
+
+        checkBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const next = !state.checked[id];
+          state.checked[id] = next;
+          // Auto-collapse when marked done, expand if unchecked
+          card.classList.toggle('collapsed', next);
+          saveState();
+          updateProgress();
+          if (next) showToast('Pas marcat ca finalizat ✓');
+        });
+
+        header.addEventListener('click', () => {
+          card.classList.toggle('collapsed');
+        });
+      });
+
+      // Reset progress
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        if (!confirm('Resetezi toate bifările din checklist? (Setările de OS și Telegram rămân salvate.)')) return;
+        state.checked = {};
+        document.querySelectorAll('.step-card').forEach((c) => c.classList.remove('collapsed'));
+        saveState();
+        updateProgress();
+        showToast('Progresul a fost resetat');
+      });
+
+      // Copy buttons on code blocks
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const code = btn.previousElementSibling ? btn.previousElementSibling.textContent : '';
+          try {
+            await navigator.clipboard.writeText(code.trim());
+            btn.textContent = 'Copiat ✓';
+            btn.classList.add('copied');
+            setTimeout(() => {
+              btn.textContent = 'Copiază';
+              btn.classList.remove('copied');
+            }, 1800);
+          } catch {
+            showToast('Selectează manual și apasă Ctrl+C / Cmd+C');
+          }
+        });
+      });
+
+      // FAQ search & filter
+      let activeFilter = 'all';
+      const faqSearch = document.getElementById('faqSearch');
+      const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+      const faqEmpty = document.getElementById('faqEmpty');
+
+      function filterFaq() {
+        const q = (faqSearch.value || '').trim().toLowerCase();
+        let shown = 0;
+
+        faqItems.forEach((item) => {
+          const cat = item.getAttribute('data-cat');
+          const matchesCat = activeFilter === 'all' || cat === activeFilter;
+          const matchesText = !q || item.textContent.toLowerCase().includes(q);
+          const visible = matchesCat && matchesText;
+          item.style.display = visible ? '' : 'none';
+          if (visible) shown += 1;
+        });
+
+        faqEmpty.style.display = shown === 0 ? 'block' : 'none';
+      }
+
+      faqSearch.addEventListener('input', filterFaq);
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeFilter = pill.getAttribute('data-filter');
+          document.querySelectorAll('.filter-pill').forEach((p) => p.classList.toggle('active', p === pill));
+          filterFaq();
+        });
+      });
+
+      // Copy support message template
+      document.getElementById('copySupportTemplate').addEventListener('click', async () => {
+        const osMap = { windows: 'Windows 11', mac: 'macOS', linux: 'Linux / VPS' };
+        const modeMap = { ai: 'Ghidat cu agent AI (/wizard-os-install)', manual: 'Direct din terminal' };
+
+        // Find first unchecked visible step
+        const nextCard = Array.from(document.querySelectorAll('.step-card')).find(
+          (c) => isStepVisible(c) && !state.checked[c.getAttribute('data-step')]
+        );
+        const stepTitle = nextCard
+          ? nextCard.querySelector('.step-title-text').textContent.trim()
+          : 'Verificare / după instalare';
+
+        const tpl = [
+          'Salut! Am nevoie de ajutor cu instalarea Wizard OS:',
+          `- Sistem de operare: ${osMap[state.os] || state.os}`,
+          `- Metodă de instalare: ${modeMap[state.mode] || state.mode}`,
+          `- Versiune arhivă Wizard OS: v0.2.3 (modifică dacă ai altă versiune)`,
+          `- Pasul la care m-am blocat: ${stepTitle}`,
+          '- Ce eroare primesc (mesaj exact): [lipește eroarea aici]',
+          '- Ce am încercat deja: [ex: am repornit Docker Desktop / am rulat docker logout ghcr.io]',
+          '(Atașez și captură de ecran, fără tokenuri/parole)'
+        ].join('\n');
+
+        try {
+          await navigator.clipboard.writeText(tpl);
+          showToast('Șablon copiat! Deschide thread-ul și dă Paste 📋');
+        } catch {
+          showToast('Nu am putut copia automat — încearcă din nou');
+        }
+      });
+
+      // Initial render
+      applyTheme();
+      applyChoices();
+      // Keep already-completed steps collapsed on reload for clean focus
+      document.querySelectorAll('.step-card').forEach((card) => {
+        if (state.checked[card.getAttribute('data-step')]) {
+          card.classList.add('collapsed');
+        }
+      });
+      filterFaq();
+    })();
+  </script>
+</body>
+</html>
